@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ post.title }} |
+  <small>Posted {{ post.created_at|timesince }} ago</small>
+</h1>
+
+<p>{{ post.body }}</p>
+<hr>
+
+<h4>Comments ({{ post.comments.count }})</h4>
+
+{% for comment in post.comments.all %}
+  <div style="border:1px solid #ccc; border-radius:5px; padding:8px; margin-bottom:8px;">
+    <strong>{{ comment.author }}</strong>: {{ comment.text }}<br>
+    <small style="color:gray;">{{ comment.created_at|timesince }} ago</small>
+  </div>
+{% empty %}
+  <p>No comments yet.</p>
+{% endfor %}
+
+<hr>
+
+<h3>Add a Comment</h3>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  
+  <!-- Name field -->
+  <div class="mb-3">
+    <label for="id_author">Name</label><br>
+    <input type="text" name="author" id="id_author"
+           placeholder="Your name"
+           value="{{ form.author.value|default_if_none:'' }}"
+           style="width:100%; padding:8px; border:1px solid {% if form.author.errors %}red{% else %}#ccc{% endif %}; border-radius:5px;">
+    {% if form.author.errors %}
+      <div style="color:red; margin-top:3px;">
+        {{ form.author.errors|striptags }}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Comment field -->
+  <div class="mb-3">
+    <label for="id_text">Comment</label><br>
+    <textarea name="text" id="id_text" rows="4"
+              placeholder="Write your comment"
+              style="width:100%; padding:8px; border:1px solid {% if form.text.errors %}red{% else %}#ccc{% endif %}; border-radius:5px;">{{ form.text.value|default_if_none:'' }}</textarea>
+    {% if form.text.errors %}
+      <div style="color:red; margin-top:3px;">
+        {{ form.text.errors|striptags }}
+      </div>
+    {% endif %}
+  </div>
+
+  <button type="submit" style="background:#007bff; color:white; border:none; padding:8px 16px; border-radius:5px;">
+    Submit
+  </button>
+</form>
+
+{% endblock %}

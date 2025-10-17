@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Security Error{% endblock %}
+
+{% block content %}
+<div style="text-align:center; padding:40px;">
+  <h2 style="color:red;">Form submission blocked for security reasons</h2>
+  <p>This form could not be submitted because the session expired or the security token was missing.</p>
+  <p><a href="{{ request.path }}" class="btn btn-primary">Try again</a></p>
+</div>
+{% endblock %}
